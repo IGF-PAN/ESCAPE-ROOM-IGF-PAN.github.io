@@ -1,0 +1,774 @@
+body,
+html {
+    margin: 0;
+    padding: 0;
+    background: black;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+}
+
+#loader-bar {
+    width: 60%;
+    height: 20px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+#loader-progress {
+    width: 0%;
+    height: 100%;
+    background: #29ff67;
+    transition: 0.2s ease;
+}
+
+#loader-text {
+    font-family: Arial;
+    font-size: 20px;
+}
+
+.wrapper {
+    width: 100vw;
+    height: 100dvh;
+
+    justify-content: center;
+    align-items: center;
+    background: black;
+}
+
+.main-container {
+    position: relative;
+    width: 100vw;
+    aspect-ratio: 1000 / 450;
+    max-height: 100dvh;
+
+}
+
+#center-wrapper {
+    width: 1000px;
+    height: 450px;
+
+    transform-origin: top left;
+
+    overflow: hidden;
+
+}
+
+#center-wrapper a:hover {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1000px;
+    height: 450px;
+    object-fit: fill;
+    z-index: 0;
+}
+
+.scaled-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.box {
+    position: absolute;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-family: sans-serif;
+}
+
+.kurtka {
+
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    background: none;
+    border: none;
+    width: 137px;
+    height: auto;
+}
+
+.kurtka img {
+    height: auto;
+    width: 100%;
+}
+
+.kurtka::before {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+
+    background-image: url('graphic/kurtka_kieszen.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 2;
+}
+
+.kurtka::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+    transition: width 0.3s, height 0.3s, left 0.3s, top 0.3s;
+    background-image: url('graphic/kurtka_kryptex.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 1;
+
+
+}
+
+.kurtka:hover::after {
+    width: 140px;
+    height: 100%;
+    left: 20px;
+    top: -10px;
+    filter: drop-shadow(0px 0px 5px #ffffff);
+
+}
+
+.dictionary {
+    cursor: pointer;
+    position: absolute;
+    top: 80px;
+    left: 115px;
+    background: none;
+    border: none;
+    width: 20px;
+    height: auto;
+    transition: width 0.3s, height 0.3s, left 0.3s, top 0.3s;
+}
+
+.dictionary img {
+    height: auto;
+    width: 100%;
+}
+
+.dictionary:hover {
+    position: absolute;
+    top: 75px;
+    left: 115px;
+    background: none;
+    border: none;
+    width: 25px;
+    height: auto;
+    transition: width 0.3s, height 0.3s, left 0.3s, top 0.3s;
+    filter: drop-shadow(0px 0px 5px #ffffff);
+}
+
+/* Ikona głośnika */
+#ikona-glosnika {
+    display: none;
+    position: fixed;
+    top: 36%;
+    left: 44%;
+    transform: translate(-50%, -50%);
+    font-size: 100px;
+    color: #007bff;
+    animation: pulsuj 1s infinite;
+    z-index: 9999;
+    pointer-events: none;
+    /* żeby nie blokowała kliknięć */
+}
+
+@keyframes pulsuj {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.mapa {
+    position: absolute;
+    top: 107px;
+    right: 207px;
+    background: none;
+    border: none;
+    width: 118px;
+    height: auto;
+    transition: width 0.3s, height 0.3s, right 0.3s, top 0.3s;
+}
+
+.mapa img {
+    height: auto;
+    width: 100%;
+}
+
+.mapa:hover {
+    position: absolute;
+    top: 105px;
+    right: 200px;
+    background: none;
+    border: none;
+    width: 128px;
+    height: auto;
+    transition: width 0.3s, height 0.3s, right 0.3s, top 0.3s;
+    filter: drop-shadow(0px 0px 5px #ffffff);
+}
+
+.ksiazka {
+    position: absolute;
+    top: 249px;
+    left: 251px;
+    background: none;
+    border: none;
+    width: 71px;
+    height: auto;
+}
+
+.ksiazka:hover {
+    transition: width 0.3s, height 0.3s, left 0.3s, top 0.3s;
+    filter: drop-shadow(0px 0px 5px #ffffff);
+}
+
+.ksiazka img {
+    height: auto;
+    width: 100%;
+
+}
+
+.ksiazka::before {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+
+    background-image: url('graphic/ksiazka.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: -1;
+
+    transition: width 0.3s, height 0.3s, right 0.3s, top 0.3s;
+}
+
+.ksiazka:hover::before {
+    position: absolute;
+    top: -20px;
+
+}
+
+.clock {
+    position: absolute;
+    top: 36px;
+    right: 240px;
+    background: none;
+    border: none;
+    width: 52px;
+    height: 52px;
+}
+
+.clock:hover {
+    filter: drop-shadow(0px 0px 5px #ffffff);
+}
+
+.face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hand {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: center center;
+    /* środek obrazka = środek obrotu */
+    transform: rotate(0deg);
+    transition: transform 0.3s ease;
+    z-index: 2;
+    pointer-events: none;
+    width: 61px;
+    height: auto;
+}
+
+/* Dopasuj wymiary do swoich obrazków wskazówek */
+.hour-hand {
+    width: 41px;
+    height: auto;
+    margin-left: -21px;
+    margin-top: -21px;
+}
+
+.minute-hand {
+    width: 48px;
+    height: auto;
+    margin-left: -24px;
+    margin-top: -25px;
+}
+
+/* szuflada */
+.szuflada {
+    position: absolute;
+    bottom: 33px;
+    right: 262px;
+    background: none;
+    border: none;
+    width: 115px;
+    height: auto;
+    transition: width 0.3s, height 0.3s, right 0.3s, top 0.3s;
+}
+
+.szuflada img {
+    height: auto;
+    width: 100%;
+}
+
+.szuflada img:hover {
+    /* Start the shake animation and make the animation last for 0.5 seconds */
+    animation: shake 0.4s;
+
+    /* When the animation is finished, start again */
+    animation-iteration-count: infinite;
+    filter: drop-shadow(0px 0px 5px #ffffff);
+}
+
+@keyframes shake {
+    0% {
+        transform: translate(1px, 1px) rotate(0deg);
+    }
+
+    10% {
+        transform: translate(-1px, -2px) rotate(-1deg);
+    }
+
+    20% {
+        transform: translate(-1px, 0px) rotate(1deg);
+    }
+
+    30% {
+        transform: translate(1px, 1px) rotate(0deg);
+    }
+
+    40% {
+        transform: translate(1px, -1px) rotate(1deg);
+    }
+
+    50% {
+        transform: translate(-1px, 2px) rotate(-1deg);
+    }
+
+    60% {
+        transform: translate(-1px, 1px) rotate(0deg);
+    }
+
+    70% {
+        transform: translate(1px, 1px) rotate(-1deg);
+    }
+
+    80% {
+        transform: translate(-1px, -1px) rotate(1deg);
+    }
+
+    90% {
+        transform: translate(1px, 1px) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(1px, -1px) rotate(-1deg);
+    }
+}
+
+/* balloon */
+.balloon {
+    position: absolute;
+    top: -30px;
+    right: 372px;
+    background: none;
+    border: none;
+    width: 80px;
+    height: auto;
+    /* Składowe animacji */
+    animation-name: unoszenie;
+    animation-duration: 4s;
+    /* czas trwania jednej animacji */
+    animation-timing-function: ease-in-out;
+    /* płynne przyspieszanie i zwalnianie */
+    animation-iteration-count: infinite;
+    /* powtarzaj w nieskończoność */
+}
+
+.balloon:hover {
+    filter: drop-shadow(0px 0px 5px #ffffff);
+}
+
+.balloon img {
+    height: auto;
+    width: 100%;
+}
+
+
+@keyframes unoszenie {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+        /* przesuń o 20px do góry */
+    }
+
+    100% {
+        transform: translateY(0);
+        /* wróć do pozycji początkowej */
+    }
+}
+
+/* puszka */
+.puszka {
+    position: absolute;
+    bottom: 98px;
+    right: 92px;
+    background: none;
+    border: none;
+    width: 60px;
+    height: auto;
+    transition: width 0.3s, height 0.3s, right 0.3s, bottom 0.3s;
+}
+
+.puszka:hover {
+    width: 68px;
+    bottom: 96px;
+    right: 96px;
+    filter: drop-shadow(0px 0px 5px #ffffff);
+}
+
+.puszka img {
+    height: auto;
+    width: 100%;
+
+}
+
+/* sejf-sciana */
+.sejf-sciana {
+    position: absolute;
+    top: 186px;
+    left: 151px;
+    background: none;
+    border: none;
+    width: 35px;
+    height: auto;
+    transition: width 0.3s, height 0.3s, left 0.3s, top 0.3s;
+}
+
+.sejf-sciana:hover {
+    width: 45px;
+    top: 184px;
+    left: 148px;
+    filter: drop-shadow(0px 0px 5px #ffffff);
+}
+
+.sejf-sciana img {
+    height: auto;
+    width: 100%;
+
+}
+
+.dziennik {
+    position: absolute;
+    top: 24px;
+    right: 43px;
+    background: none;
+    border: none;
+    width: 20px;
+    height: auto;
+    transition: width 0.3s, height 0.3s, right 0.3s, top 0.3s;
+}
+
+.dziennik img {
+    height: auto;
+    width: 100%;
+}
+
+.dziennik:hover {
+    position: absolute;
+    top: 18px;
+    right: 43px;
+    background: none;
+    border: none;
+    width: 24px;
+    height: auto;
+    transition: width 0.3s, height 0.3s, right 0.3s, top 0.3s;
+    filter: drop-shadow(0px 0px 5px #ffffff);
+
+}
+
+.dziennik-front {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, 100%) scale(var(--dziennik-scale, 1));
+    transition: transform 0.8s ease-in-out;
+    transform-origin: center center;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.dziennik-front img {
+    height: 100%;
+    width: auto;
+}
+
+.dziennik-front.show {
+
+    pointer-events: all;
+    transform: translate(-50%, -50%) scale(var(--dziennik-scale, 1));
+}
+
+
+/* dziennik */
+
+.book {
+    position: relative;
+    width: 700px;
+    height: 500px;
+    perspective: 2000px;
+}
+
+.page {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    top: 0;
+    transform-style: preserve-3d;
+    transition: transform 1s ease-in-out;
+}
+
+/*Front i back */
+.page .front,
+.page .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.page .back {
+    transform: rotateY(180deg);
+    background-color: rgba(255, 0, 0, 0.0);
+}
+
+/* Strony po prawej */
+.page.right {
+    right: 0;
+    transform-origin: left;
+}
+
+/* Strony po lewej */
+.page.left {
+    left: 0;
+    transform-origin: right;
+}
+
+/* Przewrócona strona */
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+.controls {
+    position: absolute;
+    top: 50%;
+    width: calc(60px + 100%);
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 1000;
+    left: -30px;
+}
+
+.arrow-btn {
+    pointer-events: all;
+    background: #444;
+    border: 2px solid #888;
+    color: white;
+    font-size: 28px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.arrow-btn:hover {
+    background: #666;
+    transform: translateX(0%) scale(1.1);
+}
+
+.arrow-btn.left::after {
+    content: "";
+    position: relative;
+    left: 10px;
+    z-index: 11;
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+}
+
+.arrow-btn.left::after {
+    transform: rotate(315deg);
+}
+
+.arrow-btn.left {
+    top: 45px;
+}
+
+.arrow-btn.right::after {
+    content: "";
+    position: relative;
+    left: 3px;
+    z-index: 11;
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    transform: rotate(135deg);
+}
+
+/* end dzienniek */
+#zegar,
+.dziennik,
+.ksiazka {
+    cursor: pointer;
+}
+
+.zagadka {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, 110%);
+    transition: transform 0.8s ease-in-out;
+    background: none;
+    border: none;
+    width: 400px;
+    z-index: 20;
+}
+
+.zagadka img {
+    height: auto;
+    width: 100%;
+}
+
+.zagadka.show {
+    transform: translate(-50%, -50%);
+}
+
+
+/* baloon */
+#balloon {
+
+    cursor: pointer;
+    transition: transform 0.1s ease-out;
+}
+
+/* kod morsa */
+
+.kodmorsa {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, 110%);
+    transition: transform 0.8s ease-in-out;
+    background: none;
+    border: none;
+    width: 400px;
+    z-index: 20;
+}
+
+.kodmorsa img {
+    height: auto;
+    width: 100%;
+}
+
+.kodmorsa.show {
+    transform: translate(-50%, -50%);
+}
+
+/* end kod morsa */
+
+.pop {
+    animation: popAnim 0.2s forwards;
+}
+
+@keyframes popAnim {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+    z-index: 15;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}

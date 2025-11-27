@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sejf</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="center-wrapper">
+        <div class='center-top'>
+            <p id="result"></p>
+            <div class="main-puszka">
+
+                <div id="safe">
+                    <img src="./tarcza.gif" id="safe-img">
+
+                    <div id="display"></div>
+
+                    <div id="buttons">
+                        <button data-num="1">1</button>
+                        <button data-num="2">2</button>
+                        <button data-num="3">3</button>
+
+                        <button data-num="4">4</button>
+                        <button data-num="5">5</button>
+                        <button data-num="6">6</button>
+
+                        <button data-num="7">7</button>
+                        <button data-num="8">8</button>
+                        <button data-num="9">9</button>
+
+                        <button data-num="*">*</button>
+                        <button data-num="0">0</button>
+                        <button data-num="#">#</button>
+
+                        <button id="ok">OK</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <button id="closePopup1" class="close">Zamknij</button>
+
+        </div>
+        <div id="popup" class="popup hidden">
+            <div class="popup-content">
+                <div class="postittext">
+                    <img src="./postit.png">
+                </div>
+                <button id="closePopup" class="close">Zamknij</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
