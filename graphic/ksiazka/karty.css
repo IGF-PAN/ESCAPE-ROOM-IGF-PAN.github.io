@@ -1,0 +1,58 @@
+.wachlarzkart {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, 100%);
+    transition: transform 0.8s ease-in-out;
+    background: none;
+    width: 300px;
+    height: 230px;
+    z-index: 20;
+    border: none;
+}
+
+.wachlarzkart.show {
+    transform: translate(-50%, -50%);
+}
+
+/* Karta – podstawowe ustawienia */
+/* --- Równomierny wachlarz: 15 kart w szerszym układzie --- */
+.karta:nth-child(1) {
+    --angle: -25deg;
+}
+
+.karta:nth-child(2) {
+    --angle: -12.5deg;
+}
+
+.karta:nth-child(3) {
+    --angle: 0deg;
+}
+
+.karta:nth-child(4) {
+    --angle: 12.5deg;
+}
+
+.karta:nth-child(5) {
+    --angle: 25deg;
+}
+
+
+/* --- Ułożenie po łuku --- */
+.karta {
+    position: absolute;
+    bottom: 0;
+    left: 32%;
+    width: 110px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transform-origin: bottom center;
+    transition: transform 0.4s ease, z-index 0.2s ease;
+    transform: rotate(var(--angle)) translateY(-50px) rotate(calc(-0 * var(--angle)));
+}
+
+/* --- Hover: unoszenie kart o 50px --- */
+.karta:hover {
+    transform: rotate(var(--angle)) translateY(-70px) rotate(calc(-0 * var(--angle)));
+
+}

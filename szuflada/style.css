@@ -1,0 +1,370 @@
+body,
+html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f2f2f2;
+    background-image: url('bg_full.jpg');
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+#center-wrapper {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.center-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 617px;
+    transform: scale(calc(min(100vw, 617px) / 617px));
+    transform-origin: center center;
+}
+
+.main-kryptex {
+    display: flex;
+    justify-content: center;
+}
+
+
+.lock {
+
+    background: #000;
+    border-radius: 40px;
+    padding: 20px 25px;
+    display: flex;
+    gap: 10px;
+    box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.1), inset 0 -2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.wheel {
+    background: #111;
+    border-radius: 8px;
+    width: 40px;
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1), inset 0 -2px 6px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    user-select: none;
+}
+
+.wheel::before,
+.wheel::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #000;
+    opacity: 0.8;
+}
+
+.wheel::before {
+    top: 0;
+}
+
+.wheel::after {
+    bottom: 0;
+}
+
+.wheel span {
+    transition: transform 0.2s;
+}
+
+button {
+    cursor: pointer;
+    background: #444;
+    color: white;
+    border: none;
+    padding: 5px;
+    font-size: 1em;
+    border-radius: 5px;
+    /* margin-top: 50px; */
+    font-size: 1.1em;
+    padding: 10px 20px;
+}
+
+button:hover {
+    background: #000;
+}
+
+#closePopup {
+    z-index: 999;
+}
+
+.checkpass {
+    background: #008a15;
+    margin-top: 50px;
+}
+
+.close {
+    background: #ff0000;
+    color: white;
+    margin-top: 50px;
+}
+
+#result {
+    font-weight: bold;
+    margin-top: 20px;
+    font-size: 1.3em;
+}
+
+.popup {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    overflow-y: auto;
+    background-image: url('otwarta_szuflada.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-color: #fffdf8;
+    background-size: cover;
+
+}
+
+.hidden {
+    display: none;
+}
+
+.popup-content {
+    color: brown;
+    position: relative;
+    padding: 5%;
+    border-radius: 0px;
+    text-align: center;
+
+}
+
+.safe-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+}
+
+.safe-body {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0px 0px 23px #000000);
+}
+
+.safe-dial {
+    position: absolute;
+    top: 155px;
+    left: 105px;
+    transform: translate(-50%, -50%) rotate(0deg);
+    width: 90px;
+    height: 90px;
+    cursor: grab;
+    transition: transform 0.2s ease;
+}
+
+.safe-dial img {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* żeby nie łapał kliknięć */
+}
+
+/* Strzałki góra/dół */
+.arrow-btn {
+    position: absolute;
+    left: 80%;
+    transform: translateX(-50%);
+    background: #444;
+    border: 2px solid #888;
+    color: white;
+    font-size: 28px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    z-index: 3;
+}
+
+.arrow-btn:hover {
+    background: #666;
+    transform: translateX(-50%) scale(1.1);
+}
+
+.arrow-btn.up::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    z-index: 11;
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+}
+
+.arrow-btn.up::after {
+    top: 18px;
+    transform: rotate(45deg);
+}
+
+.arrow-btn.down::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    z-index: 11;
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+}
+
+.arrow-btn.down::after {
+    top: 8px;
+    transform: rotate(225deg);
+}
+
+.arrow-btn.up {
+    top: 45px;
+}
+
+.arrow-btn.down {
+    bottom: 45px;
+}
+
+
+.safe-status {
+    margin-top: 20px;
+    text-align: center;
+    color: #fff;
+    position: absolute;
+    left: 68%;
+    top: 100px;
+}
+
+#confirmDigit {
+    background: #333;
+    border: 2px solid #888;
+    color: #fff;
+    height: 65px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 65px;
+}
+
+#digitDisplay {
+    font-size: 20px;
+}
+
+#enteredCode {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #fff
+}
+
+#confirmDigit:hover {
+    background: #555;
+}
+
+/* Pokrętło sejfu */
+.dial {
+    position: absolute;
+    top: 155px;
+    left: 105px;
+    width: 96px;
+    height: 96px;
+    background: radial-gradient(circle at 30% 30%, #666, #222 80%);
+    border-radius: 50%;
+    border: 4px solid #111;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(0, 0, 0, 0.6);
+    transform: translate(-50%, -50%) rotate(0deg);
+    transition: transform 0.4s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Znacznik na górze koła */
+.znacznik {
+    position: absolute;
+    top: 80px;
+    left: 58px;
+    width: 96px;
+    height: 96px;
+}
+
+.znacznik::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 6px;
+    height: 18px;
+    background: #fff;
+    border-radius: 2px;
+    transform: translateX(-50%);
+}
+
+/* Środkowy uchwyt */
+.dial::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at 30% 30%, #ccc, #444);
+    border-radius: 50%;
+    border: 2px solid #111;
+    box-shadow: inset 0 0 5px #000;
+}
+
+/* Cyfry wokół koła */
+.numbers {
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    font-size: 12px;
+
+    color: #fff;
+}
+
+.numbers span {
+    position: absolute;
+    top: 3px;
+    left: 46px;
+    transform-origin: center 44px;
+    transform: rotate(calc(var(--i) * 36deg)) translateX(-50%);
+}
