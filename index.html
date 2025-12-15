@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escaperoom</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="./graphic/ksiazka/karty.css" />
+</head>
+
+<body>
+    <div id="preloader">
+        <div id="loader-bar">
+            <div id="loader-progress"></div>
+        </div>
+        <p id="loader-text">Ładowanie... 0%</p>
+    </div>
+    <div class="wrapper">
+        <div class="main-container">
+            <div id="center-wrapper">
+                <img class="bg-image" src="graphic/bg_main.jpg" alt="Tło" />
+                <div class="scaled-content">
+                    <div class="listmain">
+
+                        Witajcie w Pokoju Zagadek „Misja Spitsbergen”!<br><br>
+                        Jesteście grupą polarników zimujących w Polskiej Stacji Polarnej Hornsund na Spitsbergenie. Za
+                        oknami jesień zaczyna malować fiord chłodem i mgłami. Ostatni goście, prowadzący badania w
+                        sezonie letnim, właśnie odpłynęli ze stacji - została tylko Wasza drużyna i najważniejsze
+                        zadanie.<br>
+                        Za godzinę w fiordzie pojawi się jacht, który ma odebrać niezwykle cenne próbki z kriokonitem,
+                        na które czekają naukowcy z Poznania. To właśnie od Was zależy, czy próbki zostaną przekazane na
+                        czas!<br>
+                        Niestety, los nie był łaskawy — wczoraj naukowiec odpowiedzialny za pobieranie próbek złamał
+                        nogę i musiał zostać przetransportowany helikopterem do szpitala w Longyearbyen. Ukrył gdzieś
+                        cenne próbki, ale nie zostawił Wam informacji gdzie. Teraz jest poza zasięgiem, a Wy musicie
+                        sami je odnaleźć i przekazać na jacht.<br>
+                        Czas ucieka, pogoda jest kapryśna, a jacht nie będzie czekać wiecznie.
+                        Powodzenie badań tych próbek zależy od Was!
+                        <br>
+                        <button id="listok" onclick="location.href='gra.html'">START</button>
+                    </div>
+                    <div class="kurtka"><img src="graphic/kurtka.png"></div>
+                    <div class="dictionary" id="dictionary"><img src="graphic/dictionary.png"></div>
+                    <div class="mapa"><img src="graphic/mapa.jpg"></div>
+                    <div class="ksiazka" id="ksiazka"><img src="graphic/ksiazka_kratka.png"></div>
+                    <div class="balloon"><img src="graphic/baloon.png" id="balloon"></div>
+                    <div class="kodmorsa"><img src="./graphic/morse.jpg"></div>
+                    <div class="zegar" id="zegar">
+                        <div class="clock" id="clock">
+                            <img src="graphic/zegar.png" class="face" alt="Tarcza zegara">
+                            <img src="graphic/zegar_krotka.png" class="hand hour-hand" alt="Godzinowa">
+                            <img src="graphic/zegar_dluga.png" class="hand minute-hand" alt="Minutowa">
+                        </div>
+                    </div>
+                    <div class="zagadka"><img src="graphic/zagadka.png"></div>
+                    <div class="szuflada"><img src="graphic/szuflada.png" alt="szuflada"></div>
+                    <div id="dziennik" class="dziennik"><img src="graphic/dziennik.png" alt="dziennik">
+                    </div>
+                    <div class="puszka"><img src="graphic/puszka.png"></div>
+                    <div class="sejf-sciana"><img src="./graphic/sejf-sciana.png"></div>
+                    <div class="overlay" id="overlay"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- UNIWERSALNY SYSTEM PANELI --- //
+
+        const overlay = document.getElementById("overlay");
+        overlay.classList.add("show");
+
+        // --- ZEGAR (animacja wskazówek) --- //
+
+        const hourHand = document.querySelector('.hour-hand');
+        const minuteHand = document.querySelector('.minute-hand');
+        const clock = document.getElementById('clock');
+        let isHovering = false;
+
+        function updateClock() {
+            if (isHovering) return;
+
+            const now = new Date();
+            const hours = now.getHours() % 12;
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            hourHand.style.transform = `rotate(${(hours + minutes / 60) * 30}deg)`;
+            minuteHand.style.transform = `rotate(${(minutes + seconds / 60) * 6}deg)`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+
+
+        // --- SKALOWANIE STRONY --- //
+
+        function scaleContent() {
+            const centerWrapper = document.querySelector('#center-wrapper');
+            const baseWidth = 1000;
+            const baseHeight = 450;
+
+            const viewportWidth = window.visualViewport?.width || window.innerWidth;
+            const viewportHeight = window.visualViewport?.height || window.innerHeight;
+
+            const scale = Math.min(viewportWidth / baseWidth, viewportHeight / baseHeight);
+            const offsetX = (viewportWidth - baseWidth * scale) / 2;
+            const offsetY = (viewportHeight - baseHeight * scale) / 2;
+
+            centerWrapper.style.transformOrigin = 'top left';
+            centerWrapper.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+        }
+
+
+
+        window.addEventListener('resize', scaleContent);
+        window.addEventListener('load', scaleContent);
+
+
+        // --- PRELOADER GRAFIK + AUDIO (wersja stabilna) --- //
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const preloader = document.getElementById("preloader");
+            const progressBar = document.getElementById("loader-progress");
+            const progressText = document.getElementById("loader-text");
+
+            const files = new Set();
+
+            // --- 1. Obrazy <img> ---
+            document.querySelectorAll("img").forEach(img => {
+                if (img.src) files.add(img.src);
+            });
+
+            // --- 2. Obrazy z CSS ---
+            document.querySelectorAll("*").forEach(el => {
+                const bg = getComputedStyle(el).backgroundImage;
+
+                if (bg && bg !== "none" && !bg.includes("linear-gradient")) {
+                    const url = bg.replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
+
+                    if (url && url.length > 2 && !url.startsWith("data:image"))
+                        files.add(url);
+                }
+            });
+
+            // --- 3. Audio <audio> + <source> ---
+            document.querySelectorAll("audio").forEach(aud => {
+                if (aud.src) files.add(aud.src);
+
+                aud.querySelectorAll("source").forEach(src => {
+                    if (src.src) files.add(src.src);
+                });
+            });
+
+            // --- FILTR prawdziwych plików --- //
+            const validExtensions = /\.(png|jpg|jpeg|gif|webp|svg|mp3|wav|ogg)$/i;
+
+            const verified = Array.from(files).filter(src => validExtensions.test(src));
+            const invalid = Array.from(files).filter(src => !validExtensions.test(src));
+
+            console.warn("⚠ Odrzucone fałszywe wpisy:", invalid);
+            console.log("📦 Pliki do załadowania:", verified);
+
+            const finalFiles = verified;
+            const total = finalFiles.length;
+            let loaded = 0;
+
+            if (total === 0) {
+                finishLoading();
+                return;
+            }
+
+            console.log(`🔍 Wykryto plików: ${total}`);
+
+            // --- START ŁADOWANIA --- //
+            finalFiles.forEach(src => {
+
+                // --- AUDIO PRZEZ FETCH (nie zawiesza jak Audio()) --- //
+                if (src.match(/\.(mp3|wav|ogg)$/i)) {
+
+                    fetch(src)
+                        .then(res => {
+                            if (!res.ok) throw new Error("HTTP " + res.status);
+                            return res.blob();
+                        })
+                        .then(() => {
+                            updateProgress(src, "AUDIO OK");
+                        })
+                        .catch(err => {
+                            console.error("❌ AUDIO ERROR:", src, err);
+                            updateProgress(src, "AUDIO ERROR");
+                        });
+
+                } else {
+
+                    // --- OBRAZY --- //
+                    const img = new Image();
+
+                    const timer = setTimeout(() => {
+                        console.warn("⛔ Obraz NIE ładuje się:", src);
+                    }, 5000);
+
+                    img.onload = () => {
+                        clearTimeout(timer);
+                        updateProgress(src, "IMG OK");
+                    };
+
+                    img.onerror = () => {
+                        clearTimeout(timer);
+                        console.error("❌ Błąd obrazu:", src);
+                        updateProgress(src, "IMG ERROR");
+                    };
+
+                    img.src = src;
+                }
+            });
+
+            // --- AKTUALIZACJA PASKA --- //
+            function updateProgress(src, status) {
+                loaded++;
+                const percent = Math.floor((loaded / total) * 100);
+
+                console.log(`✔ (${status}) ${loaded}/${total}: ${src}`);
+
+                progressBar.style.width = percent + "%";
+                progressText.textContent = `Ładowanie... ${percent}%`;
+
+                if (loaded >= total) finishLoading();
+            }
+
+            // --- KONIEC PRELOADERA --- //
+            function finishLoading() {
+                console.log("🎉 Wszystkie pliki załadowane — ukrywam preloader.");
+                setTimeout(() => {
+                    preloader.style.opacity = "0";
+                    preloader.style.pointerEvents = "none";
+                    setTimeout(() => preloader.remove(), 500);
+                }, 300);
+            }
+        });
+
+    </script>
+</body>
+
+</html>

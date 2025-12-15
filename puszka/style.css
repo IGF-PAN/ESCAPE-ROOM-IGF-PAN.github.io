@@ -1,0 +1,256 @@
+body,
+html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f2f2f2;
+    background-image: url('bg_full.jpg');
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+#center-wrapper {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.center-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 617px;
+    transform: scale(calc(min(100vw, 617px) / 617px));
+    transform-origin: center center;
+}
+
+.lock {
+    background: #000;
+    border-radius: 40px;
+    padding: 20px 25px;
+    display: flex;
+    gap: 10px;
+    box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.1), inset 0 -2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.wheel {
+    background: #111;
+    border-radius: 8px;
+    width: 40px;
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1), inset 0 -2px 6px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    user-select: none;
+}
+
+.wheel::before,
+.wheel::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #000;
+    opacity: 0.8;
+}
+
+.wheel::before {
+    top: 0;
+}
+
+.wheel::after {
+    bottom: 0;
+}
+
+.wheel span {
+    transition: transform 0.2s;
+}
+
+button {
+    cursor: pointer;
+    background: #444;
+    color: white;
+    border: none;
+    padding: 5px;
+    font-size: 1em;
+    border-radius: 5px;
+    margin-top: 50px;
+    font-size: 1.1em;
+    padding: 10px 20px;
+}
+
+button:hover {
+    background: #000;
+}
+
+#closePopup {
+    z-index: 999;
+    margin-top: 0px;
+}
+
+.checkpass {
+    background: #008a15;
+}
+
+.close {
+    background: #ff0000;
+    color: white;
+}
+
+#result {
+    font-weight: bold;
+    margin-top: 20px;
+    font-size: 1.3em;
+}
+
+.popup {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100dvw;
+    max-height: 100dvh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    overflow-y: auto;
+    background-image: url('puszka_otwarta.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-color: #fffdf8;
+    background-size: cover;
+}
+
+.hidden {
+    display: none;
+}
+
+.popup-content {
+    color: brown;
+    position: relative;
+    /* padding: 5%; */
+    border-radius: 0px;
+    text-align: center;
+    width: 100dvw;
+    height: 100dvh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+}
+
+
+.wachlarz {
+    position: absolute;
+    width: 950px;
+    height: 430px;
+    margin: 0 auto;
+    perspective: 1000px;
+    top: 0px;
+    left: 0px;
+
+}
+
+/* Karta – podstawowe ustawienia */
+/* --- Równomierny wachlarz: 15 kart w szerszym układzie --- */
+.karta:nth-child(1) {
+    --angle: -65deg;
+}
+
+.karta:nth-child(2) {
+    --angle: -55.4deg;
+}
+
+.karta:nth-child(3) {
+    --angle: -45.8deg;
+}
+
+.karta:nth-child(4) {
+    --angle: -36.2deg;
+}
+
+.karta:nth-child(5) {
+    --angle: -26.6deg;
+}
+
+.karta:nth-child(6) {
+    --angle: -17deg;
+}
+
+.karta:nth-child(7) {
+    --angle: -7.4deg;
+}
+
+.karta:nth-child(8) {
+    --angle: 2.2deg;
+}
+
+.karta:nth-child(9) {
+    --angle: 11.8deg;
+}
+
+.karta:nth-child(10) {
+    --angle: 21.4deg;
+}
+
+.karta:nth-child(11) {
+    --angle: 31deg;
+}
+
+.karta:nth-child(12) {
+    --angle: 40.6deg;
+}
+
+.karta:nth-child(13) {
+    --angle: 50.2deg;
+}
+
+.karta:nth-child(14) {
+    --angle: 59.8deg;
+}
+
+
+
+/* --- Ułożenie po łuku --- */
+.karta {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 110px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transform-origin: bottom center;
+    transition: transform 0.4s ease, z-index 0.2s ease;
+    transform: rotate(var(--angle)) translateY(-220px) rotate(calc(-0 * var(--angle)));
+}
+
+/* --- Hover: unoszenie kart o 50px --- */
+.karta:hover {
+    transform: rotate(var(--angle)) translateY(-270px) rotate(calc(-0 * var(--angle)));
+
+}

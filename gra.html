@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escaperoom</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="./graphic/ksiazka/karty.css" />
+</head>
+
+<body>
+    <div id="preloader">
+        <div id="loader-bar">
+            <div id="loader-progress"></div>
+        </div>
+        <p id="loader-text">Ładowanie... 0%</p>
+    </div>
+    <div class="wrapper">
+        <div class="main-container">
+            <div id="center-wrapper">
+                <img class="bg-image" src="graphic/bg_main.jpg" alt="Tło" />
+                <div class="scaled-content">
+                    <a href="./kryptex/index.html">
+                        <div class="kurtka"><img src="graphic/kurtka.png"></div>
+                    </a>
+                    <div id="ikona-glosnika">🔊</div>
+                    <div class="dictionary" id="dictionary"><img src="graphic/dictionary.png"></div>
+
+
+
+                    <div class="mapa"><img src="graphic/mapa.jpg"></div>
+
+
+                    <div class="ksiazka" id="ksiazka"><img src="graphic/ksiazka_kratka.png"></div>
+
+                    <div class="balloon"><img src="graphic/baloon.png" id="balloon"></div>
+                    <audio id="popSound" src="./graphic/balloon-pop-48030.mp3"></audio>
+
+                    <div class="kodmorsa"><img src="./graphic/morse.jpg"></div>
+
+
+                    <div class="zegar" id="zegar">
+                        <div class="clock" id="clock">
+                            <img src="graphic/zegar.png" class="face" alt="Tarcza zegara">
+                            <img src="graphic/zegar_krotka.png" class="hand hour-hand" alt="Godzinowa">
+                            <img src="graphic/zegar_dluga.png" class="hand minute-hand" alt="Minutowa">
+                        </div>
+                    </div>
+                    <div class="zagadka"><img src="graphic/zagadka.png"></div>
+
+                    <a href="./szuflada/index.html">
+                        <div class="szuflada"><img src="graphic/szuflada.png" alt="szuflada"></div>
+                    </a>
+
+                    <div id="dziennik" class="dziennik"><img src="graphic/dziennik.png" alt="dziennik">
+                    </div>
+
+
+                    <a href="./puszka/index.html">
+
+                        <div class="puszka"><img src="graphic/puszka.png"></div>
+                    </a>
+                    <a href="./sejf/index.html">
+                        <div class="sejf-sciana"><img src="./graphic/sejf-sciana.png"></div>
+
+                    </a>
+
+                    <div class="dziennik-front">
+
+                        <div class="book">
+                            <!-- Lewa pusta strona -->
+                            <div class="page left" style="background-color: rgba(255, 0, 0, 0.0); z-index:0;"></div>
+
+                            <!-- Prawa okładka -->
+                            <div class="page right" style="z-index:9;">
+                                <div class="front"><img src="./graphic/dziennik/dziennik-front.png" alt="okładka front"
+                                        style="width:100%;height:100%;"></div>
+                                <div class="back"><img src="./graphic/dziennik/0.png" alt="tył okładki"
+                                        style="width:100%;height:100%;">
+                                </div>
+                            </div>
+
+                            <!-- Prawa 0_prawa -->
+                            <div class="page right" style="z-index:8;">
+                                <div class="front"><img src="./graphic/dziennik/0_prawa.png" alt="0_prawa"
+                                        style="width:100%;height:100%;">
+                                </div>
+                                <div class="back"><img src="./graphic/dziennik/1.png" alt="tył 0_prawa"
+                                        style="width:100%;height:100%;">
+                                </div>
+                            </div>
+
+                            <!-- Prawa 1_prawa -->
+                            <div class="page right" style="z-index:7;">
+                                <div class="front"><img src="./graphic/dziennik/1_prawa.png" alt="1_prawa"
+                                        style="width:100%;height:100%;">
+                                </div>
+                                <div class="back"><img src="./graphic/dziennik/2.png" alt="tył 1_prawa"
+                                        style="width:100%;height:100%;">
+                                </div>
+                            </div>
+
+                            <!-- Prawa 2_prawa -->
+                            <div class="page right" style="z-index:6;">
+                                <div class="front"><img src="./graphic/dziennik/2_prawa.png" alt="2_prawa"
+                                        style="width:100%;height:100%;">
+                                </div>
+                                <div class="back"><img src="./graphic/dziennik/3.png" alt="tył 2_prawa"
+                                        style="width:100%;height:100%;">
+                                </div>
+                            </div>
+
+                            <!-- Prawa 3_prawa -->
+                            <div class="page right" style="z-index:5;">
+                                <div class="front"><img src="./graphic/dziennik/3_prawa.png" alt="3_prawa"
+                                        style="width:100%;height:100%;">
+                                </div>
+                                <div class="back"><img src="./graphic/dziennik/0.png" alt="tył książki"
+                                        style="width:100%;height:100%;">
+                                </div>
+                            </div>
+
+                            <div class="controls">
+                                <button class="arrow-btn left" id="prev"></button>
+                                <button class="arrow-btn right" id="next"></button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div id="karty" class="wachlarzkart">
+                        <img src="./graphic/ksiazka/10.jpg" class="karta" data-nr="1">
+                        <img src="./graphic/ksiazka/3.jpg" class="karta" data-nr="2">
+                        <img src="./graphic/ksiazka/4.jpg" class="karta" data-nr="3">
+                        <img src="./graphic/ksiazka/6.jpg" class="karta" data-nr="4">
+                        <img src="./graphic/ksiazka/2.jpg" class="karta" data-nr="5">
+                    </div>
+
+                    <div class="overlay" id="overlay"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <audio id="dzwiek">
+        <source src="graphic/morsekod_507.mp3" type="audio/mpeg">
+        Twoja przeglądarka nie obsługuje elementu audio.
+    </audio>
+    <script>
+        // --- UNIWERSALNY SYSTEM PANELI --- //
+
+        const overlay = document.getElementById("overlay");
+
+        // Lista paneli które mogą być otwierane
+        const panels = [
+            { button: "#dziennik", panel: ".dziennik-front" },
+            { button: "#zegar", panel: ".zagadka" },
+            { button: "#ksiazka", panel: ".wachlarzkart" },
+            { button: "#balloon", panel: ".kodmorsa", extra: "balloon" }
+        ];
+
+        // Zamknij wszystkie otwarte panele
+        function closeAllPanels() {
+            document.querySelectorAll(".show").forEach(e => e.classList.remove("show"));
+        }
+
+        // Otwórz panel
+        function openPanel(panel) {
+            closeAllPanels();
+            document.querySelector(panel).classList.add("show");
+            overlay.classList.add("show");
+        }
+
+        // Klik w overlay = zamknij wszystko
+        overlay.addEventListener("click", () => {
+            closeAllPanels();
+        });
+
+        // --- DZIENNIK – PRZEWRACANIE STRON --- //
+
+        const pages = document.querySelectorAll('.page.right');
+        const nextBtn = document.getElementById('next');
+        const prevBtn = document.getElementById('prev');
+        let current = 0;
+
+        // Ustaw początkowe z-index kartek
+        pages.forEach((page, i) => {
+            page.style.zIndex = pages.length - i;
+        });
+
+        // PRZEWRACANIE DO PRZODU
+        if (nextBtn) nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // nie zamyka overlay
+
+            if (current < pages.length) {
+                const page = pages[current];
+                page.style.zIndex = pages.length;
+                page.classList.add('flipped');
+
+                page.addEventListener('transitionend', function handler() {
+                    page.style.zIndex = current;
+                    page.removeEventListener('transitionend', handler);
+                });
+
+                current++;
+            }
+        });
+
+        // PRZEWRACANIE DO TYŁU
+        if (prevBtn) prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // nie zamyka panelu
+
+            if (current > 0) {
+                current--;
+                const page = pages[current];
+                page.classList.remove('flipped');
+                page.style.zIndex = pages.length - current;
+            }
+        });
+
+        // --- PODPINANIE PANELI --- //
+
+        panels.forEach(item => {
+            const btn = document.querySelector(item.button);
+            const panel = document.querySelector(item.panel);
+
+            if (!btn || !panel) return;
+
+            btn.addEventListener("click", e => {
+                e.stopPropagation();
+
+                // specjalne zachowanie balona
+                if (item.extra === "balloon") {
+                    popBalloon();
+                }
+
+                if (panel.classList.contains("show")) {
+                    closeAllPanels();
+                } else {
+                    openPanel(item.panel);
+                }
+            });
+
+            // Kliknięcie w panel nie zamyka go
+            panel.addEventListener("click", e => e.stopPropagation());
+        });
+
+        // --- BALON (kod Morse’a) --- //
+
+        const balon = document.getElementById("balloon");
+        const popSound = document.getElementById("popSound");
+        const kodmorsa = document.querySelector(".kodmorsa");
+
+        function popBalloon() {
+            popSound.currentTime = 0;
+            popSound.play();
+
+            balon.classList.add("pop");
+
+            setTimeout(() => {
+                balon.style.display = "none";
+            }, 200);
+        }
+
+        // NOWA FUNKCJA — pokazuje balon ponownie
+        function showBalloon() {
+            balon.style.display = "block";
+            balon.classList.remove("pop");
+        }
+
+        // NOWOŚĆ — balon wraca po zamknięciu overlay
+        const overlayObserver = new MutationObserver(() => {
+            if (!overlay.classList.contains("show")) {
+                setTimeout(showBalloon, 200); // krótka pauza aby ładnie się pojawił
+            }
+        });
+        overlayObserver.observe(overlay, { attributes: true, attributeFilter: ["class"] });
+
+        // --- DICTIONARY AUDIO --- //
+
+        const obrazek = document.getElementById("dictionary");
+        const dzwiek = document.getElementById("dzwiek");
+        const ikona = document.getElementById("ikona-glosnika");
+
+        if (obrazek && dzwiek && ikona) {
+            obrazek.addEventListener("click", () => {
+                dzwiek.currentTime = 0;
+                dzwiek.play();
+            });
+
+            dzwiek.addEventListener("play", () => {
+                ikona.style.display = "block";
+            });
+
+            dzwiek.addEventListener("ended", () => {
+                ikona.style.display = "none";
+            });
+        }
+
+        // --- ZEGAR (animacja wskazówek) --- //
+
+        const hourHand = document.querySelector('.hour-hand');
+        const minuteHand = document.querySelector('.minute-hand');
+        const clock = document.getElementById('clock');
+        let isHovering = false;
+
+        function updateClock() {
+            if (isHovering) return;
+
+            const now = new Date();
+            const hours = now.getHours() % 12;
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            hourHand.style.transform = `rotate(${(hours + minutes / 60) * 30}deg)`;
+            minuteHand.style.transform = `rotate(${(minutes + seconds / 60) * 6}deg)`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        if (clock) {
+            clock.addEventListener('mouseenter', () => {
+                isHovering = true;
+                hourHand.style.transform = 'rotate(240deg)';
+                minuteHand.style.transform = 'rotate(0deg)';
+            });
+
+            clock.addEventListener('mouseleave', () => {
+                isHovering = false;
+                updateClock();
+            });
+        }
+
+        // --- SKALOWANIE STRONY --- //
+
+        function scaleContent() {
+            const centerWrapper = document.querySelector('#center-wrapper');
+            const baseWidth = 1000;
+            const baseHeight = 450;
+
+            const viewportWidth = window.visualViewport?.width || window.innerWidth;
+            const viewportHeight = window.visualViewport?.height || window.innerHeight;
+
+            const scale = Math.min(viewportWidth / baseWidth, viewportHeight / baseHeight);
+            const offsetX = (viewportWidth - baseWidth * scale) / 2;
+            const offsetY = (viewportHeight - baseHeight * scale) / 2;
+
+            centerWrapper.style.transformOrigin = 'top left';
+            centerWrapper.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+        }
+
+        function scaleDziennikFront() {
+            const front = document.querySelector('.dziennik-front');
+            const wrapper = document.querySelector('#center-wrapper');
+            if (!front || !wrapper) return;
+
+            const baseWidth = 700;
+            const baseHeight = 500;
+
+            const wrapperRect = wrapper.getBoundingClientRect();
+            const wrapperWidth = wrapperRect.width;
+            const wrapperHeight = wrapperRect.height;
+
+            const marginY = wrapperHeight * 0.01 * 2;
+            const availableHeight = wrapperHeight - marginY;
+
+            const scaleX = wrapperWidth / baseWidth;
+            const scaleY = availableHeight / baseHeight;
+            const scale = Math.min(scaleX, scaleY, 1);
+
+            front.style.setProperty('--dziennik-scale', scale);
+        }
+
+        // Wywołanie przy ładowaniu i resize
+        window.addEventListener('load', scaleDziennikFront);
+        window.addEventListener('resize', scaleDziennikFront);
+
+        window.addEventListener('resize', scaleContent);
+        window.addEventListener('load', scaleContent);
+
+
+        // --- PRELOADER GRAFIK + AUDIO (wersja stabilna) --- //
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const preloader = document.getElementById("preloader");
+            const progressBar = document.getElementById("loader-progress");
+            const progressText = document.getElementById("loader-text");
+
+            const files = new Set();
+
+            // --- 1. Obrazy <img> ---
+            document.querySelectorAll("img").forEach(img => {
+                if (img.src) files.add(img.src);
+            });
+
+            // --- 2. Obrazy z CSS ---
+            document.querySelectorAll("*").forEach(el => {
+                const bg = getComputedStyle(el).backgroundImage;
+
+                if (bg && bg !== "none" && !bg.includes("linear-gradient")) {
+                    const url = bg.replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
+
+                    if (url && url.length > 2 && !url.startsWith("data:image"))
+                        files.add(url);
+                }
+            });
+
+            // --- 3. Audio <audio> + <source> ---
+            document.querySelectorAll("audio").forEach(aud => {
+                if (aud.src) files.add(aud.src);
+
+                aud.querySelectorAll("source").forEach(src => {
+                    if (src.src) files.add(src.src);
+                });
+            });
+
+            // --- FILTR prawdziwych plików --- //
+            const validExtensions = /\.(png|jpg|jpeg|gif|webp|svg|mp3|wav|ogg)$/i;
+
+            const verified = Array.from(files).filter(src => validExtensions.test(src));
+            const invalid = Array.from(files).filter(src => !validExtensions.test(src));
+
+            console.warn("⚠ Odrzucone fałszywe wpisy:", invalid);
+            console.log("📦 Pliki do załadowania:", verified);
+
+            const finalFiles = verified;
+            const total = finalFiles.length;
+            let loaded = 0;
+
+            if (total === 0) {
+                finishLoading();
+                return;
+            }
+
+            console.log(`🔍 Wykryto plików: ${total}`);
+
+            // --- START ŁADOWANIA --- //
+            finalFiles.forEach(src => {
+
+                // --- AUDIO PRZEZ FETCH (nie zawiesza jak Audio()) --- //
+                if (src.match(/\.(mp3|wav|ogg)$/i)) {
+
+                    fetch(src)
+                        .then(res => {
+                            if (!res.ok) throw new Error("HTTP " + res.status);
+                            return res.blob();
+                        })
+                        .then(() => {
+                            updateProgress(src, "AUDIO OK");
+                        })
+                        .catch(err => {
+                            console.error("❌ AUDIO ERROR:", src, err);
+                            updateProgress(src, "AUDIO ERROR");
+                        });
+
+                } else {
+
+                    // --- OBRAZY --- //
+                    const img = new Image();
+
+                    const timer = setTimeout(() => {
+                        console.warn("⛔ Obraz NIE ładuje się:", src);
+                    }, 5000);
+
+                    img.onload = () => {
+                        clearTimeout(timer);
+                        updateProgress(src, "IMG OK");
+                    };
+
+                    img.onerror = () => {
+                        clearTimeout(timer);
+                        console.error("❌ Błąd obrazu:", src);
+                        updateProgress(src, "IMG ERROR");
+                    };
+
+                    img.src = src;
+                }
+            });
+
+            // --- AKTUALIZACJA PASKA --- //
+            function updateProgress(src, status) {
+                loaded++;
+                const percent = Math.floor((loaded / total) * 100);
+
+                console.log(`✔ (${status}) ${loaded}/${total}: ${src}`);
+
+                progressBar.style.width = percent + "%";
+                progressText.textContent = `Ładowanie... ${percent}%`;
+
+                if (loaded >= total) finishLoading();
+            }
+
+            // --- KONIEC PRELOADERA --- //
+            function finishLoading() {
+                console.log("🎉 Wszystkie pliki załadowane — ukrywam preloader.");
+                setTimeout(() => {
+                    preloader.style.opacity = "0";
+                    preloader.style.pointerEvents = "none";
+                    setTimeout(() => preloader.remove(), 500);
+                }, 300);
+            }
+        });
+
+
+
+    </script>
+</body>
+
+</html>
